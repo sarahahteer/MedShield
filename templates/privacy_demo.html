@@ -1,0 +1,146 @@
+﻿{% extends 'base.html' %}
+
+{% block heading %}
+{{ 'مركز الخصوصية والتشفير' if is_arabic else 'Privacy & Encryption Center' }}
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h4 class="fw-bold">
+        <i class="bi bi-shield-lock text-success"></i>
+        {{ 'مختبر التشفير وفك التشفير' if is_arabic else 'Encryption & Decryption Lab' }}
+    </h4>
+    <p class="small-muted">
+        {{ 'تجربة عملية باستخدام خوارزمية Fernet لحماية البيانات.' if is_arabic else 'Practical demonstration using Fernet encryption to protect data.' }}
+    </p>
+</div>
+
+{% if operation_message %}
+<div class="alert {% if 'successfully' in operation_message %}alert-success{% else %}alert-warning{% endif %}">
+    {{ operation_message }}
+</div>
+{% endif %}
+
+<div class="row g-4">
+
+    <div class="col-lg-6">
+        <div class="surface h-100">
+            <h5 class="section-title mb-3">
+                <i class="bi bi-lock-fill text-success"></i>
+                {{ 'تشفير النص' if is_arabic else 'Encrypt Text' }}
+            </h5>
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="operation" value="encrypt">
+
+                <label class="form-label fw-semibold">
+                    {{ 'النص الأصلي' if is_arabic else 'Original Text' }}
+                </label>
+
+                <textarea class="form-control mb-3"
+                          name="plain_text"
+                          rows="5"
+                          maxlength="5000"
+                          placeholder="{{ 'اكتبي النص المراد تشفيره...' if is_arabic else 'Enter text to encrypt...' }}"
+                          required>{{ input_text }}</textarea>
+
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-shield-lock"></i>
+                    {{ 'تشفير' if is_arabic else 'Encrypt' }}
+                </button>
+            </form>
+
+            {% if encrypted_text %}
+            <hr>
+            <label class="form-label fw-semibold">
+                {{ 'النص المشفّر' if is_arabic else 'Encrypted Ciphertext' }}
+            </label>
+            <textarea class="form-control" rows="5" readonly dir="ltr">{{ encrypted_text }}</textarea>
+            <p class="small-muted mt-2">
+                {{ 'احتفظي بالنص المشفّر لاستخدامه في تجربة فك التشفير.' if is_arabic else 'Keep this ciphertext to test the decryption function.' }}
+            </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="surface h-100">
+            <h5 class="section-title mb-3">
+                <i class="bi bi-unlock-fill text-success"></i>
+                {{ 'فك تشفير النص' if is_arabic else 'Decrypt Text' }}
+            </h5>
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="operation" value="decrypt">
+
+                <label class="form-label fw-semibold">
+                    {{ 'النص المشفّر' if is_arabic else 'Encrypted Text' }}
+                </label>
+
+                <textarea class="form-control mb-3"
+                          name="encrypted_text"
+                          rows="5"
+                          maxlength="10000"
+                          dir="ltr"
+                          placeholder="{{ 'الصقي النص المشفّر هنا...' if is_arabic else 'Paste encrypted text here...' }}"
+                          required></textarea>
+
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-unlock"></i>
+                    {{ 'فك التشفير' if is_arabic else 'Decrypt' }}
+                </button>
+            </form>
+
+            {% if decrypted_text %}
+            <hr>
+            <label class="form-label fw-semibold">
+                {{ 'النص الأصلي بعد فك التشفير' if is_arabic else 'Decrypted Original Text' }}
+            </label>
+            <textarea class="form-control" rows="5" readonly>{{ decrypted_text }}</textarea>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<div class="surface mt-4">
+    <h5 class="section-title">
+        <i class="bi bi-database-lock text-success"></i>
+        {{ 'مثال من قاعدة البيانات' if is_arabic else 'Database Encryption Example' }}
+    </h5>
+
+    <p class="small-muted">
+        {{ 'مقارنة البيانات المشفّرة والمفكوكة من سجل تجريبي محفوظ في قاعدة البيانات.' if is_arabic else 'Comparison of encrypted and decrypted fields from a fictional database record.' }}
+    </p>
+
+    {% if p %}
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="p-3 rounded border h-100">
+                <h6 class="fw-bold">{{ 'البيانات المشفّرة' if is_arabic else 'Encrypted Database Values' }}</h6>
+                <pre class="text-info text-wrap small" dir="ltr">Name: {{ p.name_enc }}
+Phone: {{ p.phone_enc }}
+Diagnosis: {{ p.diagnosis_enc }}
+Notes: {{ p.notes_enc }}</pre>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="p-3 rounded border h-100">
+                <h6 class="fw-bold">{{ 'البيانات بعد فك التشفير' if is_arabic else 'Decrypted Database Values' }}</h6>
+                <pre class="text-wrap small">Name: {{ decrypt(p.name_enc) }}
+Phone: {{ decrypt(p.phone_enc) }}
+Diagnosis: {{ decrypt(p.diagnosis_enc) }}
+Notes: {{ decrypt(p.notes_enc) }}</pre>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="small-muted">{{ 'لا يوجد سجل تجريبي.' if is_arabic else 'No sample record available.' }}</p>
+    {% endif %}
+</div>
+
+{% endblock %}

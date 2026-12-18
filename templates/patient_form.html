@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="card p-4"><h2>Add fictional patient</h2><form method="post">{{ form.hidden_tag() }}{% for field in [form.name,form.phone,form.diagnosis,form.notes] %}<div class="mb-3">{{ field.label }}{{ field(class="form-control") }}</div>{% endfor %}{{ form.submit(class="btn btn-primary") }}</form></div>{% endblock %}

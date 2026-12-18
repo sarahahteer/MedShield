@@ -1,0 +1,292 @@
+
+{% extends 'base.html' %}
+
+{% block heading %}Administration Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME SECTION -->
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h5 class="fw-bold mb-1">Welcome to Admin Control Center</h5>
+        <p class="small-muted mb-0">
+            Monitor hospital records, employees and system security.
+        </p>
+    </div>
+
+    <span class="role-pill">
+        <i class="bi bi-circle-fill me-1"></i>
+        System Administrator
+    </span>
+</div>
+
+
+<!-- STATISTICS CARDS -->
+<div class="row g-3">
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="bi bi-person-vcard"></i>
+            </div>
+            <div class="stat-label">Total Patients</div>
+            <div class="stat-number">{{ patients|default(0,true) }}</div>
+            <div class="small-muted">Registered patient records</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="stat-label">Hospital Employees</div>
+            <div class="stat-number">{{ employees|default(0,true) }}</div>
+            <div class="small-muted">Employee records</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="bi bi-person-gear"></i>
+            </div>
+            <div class="stat-label">System Accounts</div>
+            <div class="stat-number">{{ users|default(0,true) }}</div>
+            <div class="small-muted">Registered system users</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="bi bi-clipboard-data"></i>
+            </div>
+            <div class="stat-label">Security Events</div>
+            <div class="stat-number">{{ logs|default(0,true) }}</div>
+            <div class="small-muted">Recorded audit activities</div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- CHART AND QUICK ACTIONS -->
+<div class="row g-3 mt-2">
+
+    <div class="col-lg-7">
+        <div class="surface h-100">
+
+            <h5 class="section-title mb-1">
+                Hospital System Overview
+            </h5>
+
+            <p class="small-muted">
+                Current database statistics
+            </p>
+
+            <div style="height:280px; position:relative;">
+                <canvas id="hospitalChart" data-stats="{{ [patients, employees, users, logs]|tojson }}"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- QUICK MANAGEMENT -->
+    <div class="col-lg-5">
+        <div class="surface h-100">
+
+            <h5 class="section-title mb-3">
+                Quick Management
+            </h5>
+
+            <div class="d-grid gap-3">
+
+                <a href="{{ url_for('users') }}"
+                   class="btn btn-light text-start p-3 border">
+                    <i class="bi bi-person-gear me-2 text-success"></i>
+                    User & Permission Management
+                    <i class="bi bi-arrow-right float-end"></i>
+                </a>
+
+                <a href="{{ url_for('patients') }}"
+                   class="btn btn-light text-start p-3 border">
+                    <i class="bi bi-person-vcard me-2 text-success"></i>
+                    Manage Patient Records
+                    <i class="bi bi-arrow-right float-end"></i>
+                </a>
+
+                <a href="{{ url_for('employees') }}"
+                   class="btn btn-light text-start p-3 border">
+                    <i class="bi bi-people me-2 text-success"></i>
+                    Employee Directory
+                    <i class="bi bi-arrow-right float-end"></i>
+                </a>
+
+                <a href="{{ url_for('audit') }}"
+                   class="btn btn-light text-start p-3 border">
+                    <i class="bi bi-clock-history me-2 text-success"></i>
+                    Security Audit Logs
+                    <i class="bi bi-arrow-right float-end"></i>
+                </a>
+
+                <a href="{{ url_for('privacy_demo') }}"
+                   class="btn btn-light text-start p-3 border">
+                    <i class="bi bi-shield-check me-2 text-success"></i>
+                    Data Privacy Center
+                    <i class="bi bi-arrow-right float-end"></i>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- RECENT ACTIVITY -->
+<div class="surface mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+            <h5 class="section-title mb-1">
+                Recent System Activity
+            </h5>
+
+            <p class="small-muted mb-0">
+                Latest recorded system operations
+            </p>
+        </div>
+
+        <a href="{{ url_for('audit') }}"
+           class="btn btn-sm btn-outline-secondary">
+            View All
+        </a>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Activity</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for log in recent_logs %}
+
+                <tr>
+                    <td class="fw-semibold">
+                        {{ log.username }}
+                    </td>
+
+                    <td>
+                        {{ log.action }}
+                    </td>
+
+                    <td>
+                        {{ log.timestamp.strftime('%Y-%m-%d %H:%M') if log.timestamp else '-' }}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="3"
+                        class="text-center text-muted py-4">
+                        No activity recorded yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const chartElement = document.getElementById("hospitalChart");
+
+    if (!chartElement || typeof Chart === "undefined") {
+        return;
+    }
+
+    let chartValues = [0, 0, 0, 0];
+
+    try {
+        const parsed = JSON.parse(chartElement.dataset.stats || "[]");
+        if (Array.isArray(parsed) && parsed.length === 4) {
+            chartValues = parsed.map(function (val) {
+                const num = Number(val);
+                return Number.isFinite(num) ? num : 0;
+            });
+        }
+    } catch (error) {
+        chartValues = [0, 0, 0, 0];
+    }
+
+    new Chart(chartElement, {
+        type: "bar",
+        data: {
+            labels: {{ (["المرضى", "الموظفون", "الحسابات", "الأحداث الأمنية"] if is_arabic else ["Patients", "Employees", "Accounts", "Security Events"])|tojson }},
+            datasets: [{
+                label: {{ ("سجلات النظام" if is_arabic else "System Records")|tojson }},
+                data: chartValues,
+                backgroundColor: [
+                    "#159B91",
+                    "#315C7A",
+                    "#69B6AE",
+                    "#A5B8C9"
+                ],
+                borderRadius: 8,
+                maxBarThickness: 55
+        }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+
+{% endblock %}

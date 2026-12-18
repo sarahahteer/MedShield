@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block heading %}
+{{ 'صلاحيات الموظفين' if is_arabic else 'Employee Permissions' }}
+{% endblock %}
+
+{% block content %}
+
+<div class="surface mb-4">
+    <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="stat-icon mb-0">
+            <i class="bi bi-shield-lock"></i>
+        </div>
+        <div>
+            <h4 class="section-title mb-1">
+                {{ 'إدارة صلاحيات الوصول' if is_arabic else 'Access Permissions Overview' }}
+            </h4>
+            <p class="text-muted small mb-0">
+                {{ 'عرض الحسابات التجريبية والصلاحيات المرتبطة بكل دور وظيفي.' if is_arabic else 'Demo accounts and permissions assigned to each role.' }}
+            </p>
+        </div>
+    </div>
+
+    <div class="alert alert-info mb-0">
+        <i class="bi bi-info-circle"></i>
+        {{ 'هذه بيانات تجريبية. الصلاحيات المعروضة مرتبطة بالدور الوظيفي في النظام، وليست صلاحيات منفصلة لكل شخص.' if is_arabic else 'Demo data. Permissions are assigned by role, not individually to each employee.' }}
+    </div>
+</div>
+
+<div class="surface">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="section-title mb-0">
+            {{ 'حسابات الموظفين' if is_arabic else 'Employee Accounts' }}
+        </h5>
+        <span class="role-pill">{{ rows|length }} {{ 'حساب' if is_arabic else 'accounts' }}</span>
+    </div>
+
+    {% for item in rows %}
+    <div class="border rounded-3 p-3 mb-3">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+            <div>
+                <h5 class="mb-1">{{ item.name }}</h5>
+                <div class="small text-muted">
+                    {{ item.code }} · @{{ item.username }}
+                </div>
+            </div>
+            <span class="role-pill">{{ item.role }}</span>
+        </div>
+
+        <div class="row g-2 mb-3">
+            <div class="col-md-6">
+                <div class="small text-muted">
+                    {{ 'القسم' if is_arabic else 'Department' }}
+                </div>
+                <strong>{{ item.department }}</strong>
+            </div>
+            <div class="col-md-6">
+                <div class="small text-muted">
+                    {{ 'المسمى الوظيفي' if is_arabic else 'Job Title' }}
+                </div>
+                <strong>{{ item.job }}</strong>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 h-100" style="background:#EAF7F2">
+                    <h6 class="text-success">
+                        <i class="bi bi-check-circle"></i>
+                        {{ 'الصلاحيات المسموحة' if is_arabic else 'Allowed Permissions' }}
+                    </h6>
+                    <ul class="small mb-0">
+                        {% for permission in item.allowed %}
+                        <li class="mb-1">{{ permission }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 h-100" style="background:#FFF1F0">
+                    <h6 class="text-danger">
+                        <i class="bi bi-x-circle"></i>
+                        {{ 'الصلاحيات الممنوعة' if is_arabic else 'Restricted Permissions' }}
+                    </h6>
+                    <ul class="small mb-0">
+                        {% for permission in item.denied %}
+                        <li class="mb-1">{{ permission }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted text-center py-4">
+        {{ 'لا توجد حسابات وظيفية لعرضها.' if is_arabic else 'No employee accounts found.' }}
+    </p>
+    {% endfor %}
+</div>
+
+{% endblock %}

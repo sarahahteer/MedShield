@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Employee Records</h2>
+
+    <a class="btn btn-primary" href="{{ url_for('add_employee') }}">
+        Add Employee
+    </a>
+</div>
+
+<p class="muted">
+    Employee information is accessible only to authorized Admin and HR accounts.
+</p>
+
+<div class="table-responsive card p-3">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employee Name</th>
+                <th>Department</th>
+                <th>Phone</th>
+                <th>Job Title</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for e in rows %}
+            <tr>
+                <td>{{ e.id }}</td>
+                <td>{{ e.name }}</td>
+                <td>{{ e.department }}</td>
+                <td>{{ e.phone }}</td>
+                <td>{{ e.job_title }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">
+                    No employee records found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

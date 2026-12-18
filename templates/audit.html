@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Security Audit Log</h2>
+    <span class="badge bg-secondary">Latest 300 Events</span>
+</div>
+
+<p class="muted">
+    This page records user activity and security-related events.
+    All timestamps are displayed in UTC.
+</p>
+
+<div class="table-responsive card p-3">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Time (UTC)</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Action</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for l in logs %}
+            <tr>
+                <td>{{ l.timestamp.strftime('%Y-%m-%d %H:%M:%S') if l.timestamp else '-' }}</td>
+                <td>{{ l.username }}</td>
+                <td>{{ l.role }}</td>
+                <td>
+                    {% if l.action == 'Login failed' %}
+                        <span class="badge bg-danger">Login Failed</span>
+                    {% elif l.action == 'Login successful' %}
+                        <span class="badge bg-success">Login Successful</span>
+                    {% elif l.action == 'Logout' %}
+                        <span class="badge bg-secondary">Logout</span>
+                    {% else %}
+                        <span class="badge bg-primary">{{ l.action }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ l.detail or '-' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">
+                    No security events have been recorded yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

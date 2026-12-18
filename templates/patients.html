@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Patient Records</h2>
+
+    {% if current_user.role in ['Admin', 'Doctor', 'Receptionist'] %}
+    <a class="btn btn-primary" href="{{ url_for('add_patient') }}">
+        Add Demo Patient
+    </a>
+    {% endif %}
+</div>
+
+<p class="muted">
+    Patient information is protected according to your account permissions.
+</p>
+
+<div class="table-responsive card p-3">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Phone</th>
+
+                {% if can_medical %}
+                <th>Diagnosis</th>
+                <th>Medical Notes</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in rows %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.phone }}</td>
+
+                {% if can_medical %}
+                <td>{{ p.diagnosis }}</td>
+                <td>{{ p.notes }}</td>
+                {% endif %}
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">
+                    No patient records found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="surface p-5 mt-5"
+style="background:linear-gradient(120deg,#17324D,#24536A);color:white;min-height:360px;display:flex;align-items:center;">
+
+    <div style="max-width:650px">
+
+        <div class="eyebrow" style="color:#80D6CC">
+            DIGITAL HEALTHCARE PLATFORM
+        </div>
+
+        <h1 class="display-4 fw-bold mt-3">MedShield</h1>
+
+        <h4 style="color:#B9D6DE">
+            Hospital Data Management & Privacy
+        </h4>
+
+        <p class="mt-4" style="color:#E1EBF1;line-height:1.9">
+            A modern educational hospital platform designed
+            to demonstrate patient privacy, employee data protection,
+            encrypted records and secure access management.
+        </p>
+
+        <a href="{{ url_for('login') }}"
+        class="btn btn-lg mt-3 px-4"
+        style="background:#20B3A5;color:white;border:0">
+            Enter Hospital System
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<div class="row g-3 mt-4">
+
+    <div class="col-md-4">
+        <div class="surface h-100">
+            <i class="bi bi-heart-pulse fs-2"
+            style="color:#159B91"></i>
+            <h5 class="mt-3 fw-bold">Patient Privacy</h5>
+            <p class="small-muted">
+                Protect sensitive patient information
+                through encrypted records.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="surface h-100">
+            <i class="bi bi-person-lock fs-2"
+            style="color:#159B91"></i>
+            <h5 class="mt-3 fw-bold">Access Management</h5>
+            <p class="small-muted">
+                Control information access according
+                to staff roles and responsibilities.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="surface h-100">
+            <i class="bi bi-activity fs-2"
+            style="color:#159B91"></i>
+            <h5 class="mt-3 fw-bold">Security Monitoring</h5>
+            <p class="small-muted">
+                Monitor system activity and review
+                important security events.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
